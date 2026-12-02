@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>後期中間考査 英語対策マスター！</title>
+    <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/quiz.css">
+</head>
+
+<body>
+
+    <div class="quiz-container">
+        <h1>後期中間考査 英語対策 📝🔥</h1>
+        <div class="instruction">
+            ① 目的格・所有格（穴埋め5問＋並び替え3問）<br>
+            ② 現在進行形（穴埋め2問＋並び替え3問）<br>
+            ③ 過去形の疑問詞（並び替え5問）<br>
+            ④ How tall / How long（穴埋め2問＋並び替え2問）<br>
+            ⑤ 【超難関🔥】英検2級レベル（並び替え3問）
+        </div>
+        <div id="quiz-list"></div>
+    </div>
+
+    <script>
+        const quizData = [
+            // ==========================================
+            // 1. 目的格・所有格：穴埋め (5問)
+            // ==========================================
+            {
+                type: "choice",
+                word: "This is (   ) new bike.",
+                choices: ["he", "his", "him", "he's"],
+                answer: "his",
+                jp: "これは彼の新しい自転車です。"
+            },
+            {
+                type: "choice",
+                word: "Do you know (   )?",
+                choices: ["he", "his", "him", "himself"],
+                answer: "him",
+                jp: "あなたは彼を知っていますか？"
+            },
+            {
+                type: "choice",
+                word: "I like (   ) very much.",
+                choices: ["she", "hers", "her", "she's"],
+                answer: "her",
+                jp: "私は彼女がとても好きです。"
+            },
+            {
+                type: "choice",
+                word: "Look at (   ) dog.",
+                choices: ["they", "their", "them", "theirs"],
+                answer: "their",
+                jp: "彼らの犬を見て。"
+            },
+            {
+                type: "choice",
+                word: "I play soccer with (   ).",
+                choices: ["they", "their", "them", "theirs"],
+                answer: "them",
+                jp: "私は彼らとサッカーをします。"
+            },
+
+            // ==========================================
+            // 1. 目的格・所有格：並び替え (3問)
+            // ==========================================
+            {
+                type: "order",
+                tiles: ["She", "teaches", "us", "English"],
+                validAnswers: ["she teaches us english"],
+                jp: "彼女は私たちに英語を教えます。"
+            },
+            {
+                type: "order",
+                tiles: ["I", "like", "her", "music", "very much"],
+                validAnswers: ["i like her music very much"],
+                jp: "私は彼女の音楽がとても好きです。"
+            },
+            {
+                type: "order",
+                tiles: ["Please", "help", "me", "with", "my homework"],
+                validAnswers: ["please help me with my homework"],
+                jp: "私の宿題を手伝ってください。"
+            },
+
+            // ==========================================
+            // 2. 現在進行形：穴埋め (2問)
+            // ==========================================
+            {
+                type: "choice",
+                word: "He (   ) playing games now.",
+                choices: ["is", "are", "am", "does"],
+                answer: "is",
+                jp: "彼は今ゲームをしています。"
+            },
+            {
+                type: "choice",
+                word: "She is (   ) a letter.",
+                choices: ["write", "writeing", "writing", "writes"],
+                answer: "writing",
+                jp: "彼女は手紙を書いています。"
+            },
+
+            // ==========================================
+            // 2. 現在進行形：並び替え (3問)
+            // ==========================================
+            {
+                type: "order",
+                tiles: ["They", "are", "studying", "math", "now"],
+                validAnswers: ["they are studying math now", "now they are studying math"],
+                jp: "彼らは今数学を勉強しています。"
+            },
+            {
+                type: "order",
+                tiles: ["Are you", "watching", "YouTube", "now"],
+                validAnswers: ["are you watching youtube now", "now are you watching youtube"],
+                jp: "あなたは今YouTubeを見ていますか？"
+            },
+            {
+                type: "order",
+                tiles: ["Ken", "is not", "running", "in the park"],
+                validAnswers: ["ken is not running in the park"],
+                jp: "ケンは公園を走っていません。"
+            },
+
+            // ==========================================
+            // 3. 過去形の疑問詞：並び替え (5問)
+            // ==========================================
+            {
+                type: "order",
+                tiles: ["What", "did", "you", "do", "yesterday"],
+                validAnswers: ["what did you do yesterday"],
+                jp: "あなたは昨日何をしましたか？"
+            },
+            {
+                type: "order",
+                tiles: ["Where", "did", "he", "go", "last Sunday"],
+                validAnswers: ["where did he go last sunday"],
+                jp: "彼は先週の日曜日どこへ行きましたか？"
+            },
+            {
+                type: "order",
+                tiles: ["When", "did", "she", "visit", "Kyoto"],
+                validAnswers: ["when did she visit kyoto"],
+                jp: "彼女はいつ京都を訪れましたか？"
+            },
+            {
+                type: "order",
+                tiles: ["What time", "did", "you", "get up", "this morning"],
+                validAnswers: ["what time did you get up this morning"],
+                jp: "あなたは今朝何時に起きましたか？"
+            },
+            {
+                type: "order",
+                tiles: ["Who", "made", "this", "cake"],
+                validAnswers: ["who made this cake"],
+                jp: "誰がこのケーキを作りましたか？ (※難問🔥)"
+            },
+
+            // ==========================================
+            // 4. How tall / How long：穴埋め (2問) ＋ 並び替え (2問)
+            // ==========================================
+            {
+                type: "choice",
+                word: "How (   ) is Tokyo Tower?",
+                choices: ["tall", "long", "many", "old"],
+                answer: "tall",
+                jp: "東京タワーの高さはどれくらいですか？"
+            },
+            {
+                type: "choice",
+                word: "How (   ) did you stay in Osaka?",
+                choices: ["long", "tall", "far", "much"],
+                answer: "long",
+                jp: "あなたは大阪にどのくらい滞在しましたか？"
+            },
+            {
+                type: "order",
+                tiles: ["How tall", "is", "your", "brother"],
+                validAnswers: ["how tall is your brother"],
+                jp: "あなたのお兄ちゃんは背がどのくらい高いですか？"
+            },
+            {
+                type: "order",
+                tiles: ["How long", "did you", "study", "yesterday"],
+                validAnswers: ["how long did you study yesterday"],
+                jp: "あなたは昨日どのくらいの時間勉強しましたか？"
+            },
+
+            // ==========================================
+            // 5. 超難関🔥 英検2級レベル：並び替え (3問)
+            // ==========================================
+            {
+                type: "order",
+                tiles: ["The book", "which", "he", "recommended", "was", "very interesting"],
+                validAnswers: ["the book which he recommended was very interesting"],
+                jp: "【超難関🔥】彼が勧めてくれた本はとても面白かった。"
+            },
+            {
+                type: "order",
+                tiles: ["The heavy rain", "prevented", "us", "from", "going out"],
+                validAnswers: ["the heavy rain prevented us from going out"],
+                jp: "【超難関🔥】大雨のせいで私たちは外出できなかった。"
+            },
+            {
+                type: "order",
+                tiles: ["No matter", "how hard", "it may be", "never", "give up"],
+                validAnswers: ["no matter how hard it may be never give up"],
+                jp: "【超難関🔥】どんなに大変であっても、決して諦めてはいけない。"
+            }
+        ];
+    </script>
+
+    <script src="../assets/js/quiz.js"></script>
+</body>
+
+</html>
